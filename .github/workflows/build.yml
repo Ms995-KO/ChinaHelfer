@@ -1,0 +1,25 @@
+name: iPhone-App bauen
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen (ohne Signatur)
+        run: |
+          xcodebuild -project ChinaHelfer.xcodeproj -target ChinaHelfer \
+            -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build
+      - name: IPA packen
+        run: |
+          mkdir Payload
+          cp -R build/Release-iphoneos/ChinaHelfer.app Payload/
+          zip -qr ChinaHelfer.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChinaHelfer
+          path: ChinaHelfer.ipa
+          if-no-files-found: error
