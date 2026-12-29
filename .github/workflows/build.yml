@@ -5,11 +5,7 @@ on:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-26-intel, macos-15-intel]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: Bauen (ohne Signatur)
@@ -24,6 +20,6 @@ jobs:
           zip -qr ChinaHelfer.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: ChinaHelfer-${{ matrix.os }}
+          name: ChinaHelfer
           path: ChinaHelfer.ipa
           if-no-files-found: error
